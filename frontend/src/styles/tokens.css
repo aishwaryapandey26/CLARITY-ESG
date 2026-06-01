@@ -1,0 +1,100 @@
+/* ============================================================
+   tokens.css — ALL design variables. Edit here, changes everywhere.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@300;400;500&display=swap');
+
+:root {
+  /* ── Palette ── */
+  --void:        #050508;
+  --deep:        #0a0a12;
+  --surface:     #0f0f1a;
+  --glass:       rgba(255,255,255,0.04);
+  --glass-md:    rgba(255,255,255,0.07);
+  --glass-hi:    rgba(255,255,255,0.12);
+  --border:      rgba(255,255,255,0.08);
+  --border-hi:   rgba(255,255,255,0.16);
+
+  /* ── Orb accent colours ── */
+  --orb-green:   #00ffa3;
+  --orb-purple:  #7c3aed;
+  --orb-cyan:    #06b6d4;
+  --orb-amber:   #f59e0b;
+  --orb-pink:    #ec4899;
+
+  /* ── Brand ── */
+  --brand:       #00ffa3;
+  --brand-dim:   rgba(0,255,163,0.15);
+  --brand-glow:  rgba(0,255,163,0.4);
+
+  /* ── Text ── */
+  --text-1:      rgba(255,255,255,0.95);
+  --text-2:      rgba(255,255,255,0.55);
+  --text-3:      rgba(255,255,255,0.30);
+
+  /* ── Semantic status ── */
+  --success:     #00ffa3;
+  --warning:     #f59e0b;
+  --danger:      #f43f5e;
+  --info:        #06b6d4;
+
+  /* ── Spacing scale ── */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px;--sp-16: 64px;
+
+  /* ── Border radius ── */
+  --r-sm:   6px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-full: 9999px;
+
+  /* ── Typography ── */
+  --font-display: 'Outfit', sans-serif;
+  --font-mono:    'Fira Code', monospace;
+
+  /* ── Font sizing scale ── */
+  --fs-xs:   11px;
+  --fs-sm:   13px;
+  --fs-base: 15px;
+  --fs-md:   17px;
+  --fs-lg:   20px;
+  --fs-xl:   26px;
+  --fs-2xl:  34px;
+  --fs-3xl:  44px;
+
+  /* ── Font weights ── */
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+  --fw-black:   800;
+
+  /* ── Line heights ── */
+  --lh-tight:  1.2;
+  --lh-snug:   1.4;
+  --lh-base:   1.6;
+  --lh-loose:  1.8;
+
+  /* ── Letter spacing ── */
+  --ls-tight:  -0.02em;
+  --ls-normal:  0em;
+  --ls-wide:    0.04em;
+  --ls-wider:   0.08em;
+  --ls-widest:  0.12em;
+
+  /* ── Motion ── */
+  --t-fast:   150ms cubic-bezier(0.4,0,0.2,1);
+  --t-base:   250ms cubic-bezier(0.4,0,0.2,1);
+  --t-slow:   400ms cubic-bezier(0.4,0,0.2,1);
+  --t-spring: 500ms cubic-bezier(0.34,1.56,0.64,1);
+
+  /* ── Shadows ── */
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 40px rgba(0,255,163,0.15);
+
+  /* ── Layout ── */
+  --sidebar-w: 240px;
+  --topbar-h:  60px;
+}

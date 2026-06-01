@@ -1,0 +1,218 @@
+/* ============================================================
+   base.css — reset, body, scrollbar, keyframes
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-base);
+  letter-spacing: var(--ls-normal);
+  background: var(--void);
+  color: var(--text-1);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Headings ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--text-1);
+}
+
+h1 { font-size: var(--fs-3xl); font-weight: var(--fw-black); }
+h2 { font-size: var(--fs-2xl); }
+h3 { font-size: var(--fs-xl);  }
+h4 { font-size: var(--fs-lg);  }
+h5 { font-size: var(--fs-md);  }
+h6 { font-size: var(--fs-base);}
+
+/* ── Body text ── */
+p {
+  font-size: var(--fs-base);
+  line-height: var(--lh-loose);
+  color: var(--text-2);
+}
+
+/* ── Mono / code ── */
+code, pre, .mono, [class*="font-mono"] {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  letter-spacing: -0.01em;
+}
+
+/* ── Labels & caps ── */
+.label-caps {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ── Page title ── */
+.page-title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+}
+
+.page-subtitle {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--text-3);
+  letter-spacing: var(--ls-wide);
+  margin-top: 4px;
+}
+
+/* ── Section title ── */
+.section-title {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: var(--sp-4);
+}
+
+/* ── Metric cards ── */
+.metric-value {
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-top: 6px;
+}
+
+/* ── Sidebar nav ── */
+.nav-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-normal);
+}
+
+/* ── Badges ── */
+.badge {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+}
+
+/* ── Buttons ── */
+.btn {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--ls-wide);
+}
+
+/* ── Finding rows ── */
+.finding-title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-snug);
+}
+
+.finding-desc {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--text-2);
+  margin-top: 3px;
+  line-height: var(--lh-snug);
+}
+
+/* ── Step labels ── */
+.step-label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-normal);
+}
+
+/* ── Topbar breadcrumb ── */
+.breadcrumb {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-normal);
+  color: var(--text-2);
+}
+
+.breadcrumb-cur {
+  color: var(--text-1);
+  font-weight: var(--fw-semi);
+}
+
+/* ── Brand wordmark ── */
+.brand-name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-tight);
+}
+
+.brand-tag {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-widest);
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+#orb-canvas {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+#app {
+  position: relative; z-index: 1;
+  display: flex; height: 100vh;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: var(--r-full); }
+
+/* ── Keyframes ── */
+@keyframes float-a {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%     { transform: translate(60px,-40px) scale(1.1); }
+  66%     { transform: translate(-30px,60px) scale(0.9); }
+}
+@keyframes float-b {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33%     { transform: translate(-80px,50px) scale(1.15); }
+  66%     { transform: translate(50px,-30px) scale(0.85); }
+}
+@keyframes float-c {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50%     { transform: translate(40px,80px) scale(1.05); }
+}
+@keyframes spin        { to { transform: rotate(360deg); } }
+@keyframes pulse-dot   { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+@keyframes slide-up    { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slide-left  { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:translateX(0); } }
+@keyframes fade-in     { from { opacity:0; } to { opacity:1; } }
+@keyframes shimmer     { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+@keyframes toast-in    { from { opacity:0; transform:translateX(100%); } to { opacity:1; transform:translateX(0); } }
+@keyframes toast-out   { to   { opacity:0; transform:translateX(100%); } }
+@keyframes orb-pulse   { 0%,100% { transform:scale(1); opacity:0.7; } 50% { transform:scale(1.08); opacity:1; } }

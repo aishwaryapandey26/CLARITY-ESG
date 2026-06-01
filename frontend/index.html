@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClarityESG — AI ESG Intelligence</title>
+<meta name="api-url" content="https://clarityesg.onrender.com">
+<link rel="stylesheet" href="src/styles/tokens.css">
+<link rel="stylesheet" href="src/styles/base.css">
+<link rel="stylesheet" href="src/styles/components.css">
+<link rel="stylesheet" href="src/styles/layout.css">
+</head>
+<body>
+
+<canvas id="orb-canvas"></canvas>
+<div id="app"></div>
+<div id="creds-panel"></div>
+<div id="overlay" onclick="CredentialsPanel.close()"></div>
+<div id="toast-container"></div>
+
+<script src="src/utils/store.js"></script>
+<script src="src/utils/router.js"></script>
+<script src="src/utils/toast.js"></script>
+<script src="src/utils/helpers.js"></script>
+<script src="src/utils/api.js"></script>
+<script src="src/utils/orbs.js"></script>
+
+<script src="src/components/Sidebar/NavItem.js"></script>
+<script src="src/components/Sidebar/Sidebar.js"></script>
+
+<script src="src/components/CredentialsPanel/ServiceCard.js"></script>
+<script src="src/components/CredentialsPanel/CredentialsPanel.js"></script>
+
+<script src="src/components/Pipeline/DropZone.js"></script>
+<script src="src/components/Pipeline/StepList.js"></script>
+<script src="src/components/Pipeline/ResultsPanel.js"></script>
+<script src="src/components/Pipeline/PipelinePage.js"></script>
+
+<script src="src/components/Dashboard/DashboardPage.js"></script>
+<script src="src/components/Sources/SourcesPage.js"></script>
+<script src="src/components/Activity/ActivityPage.js"></script>
+<script src="src/components/Settings/SettingsPage.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Router.register('dashboard', DashboardPage.render, DashboardPage.bind);
+  Router.register('pipeline',  PipelinePage.render,  PipelinePage.bind);
+  Router.register('sources',   SourcesPage.render,   SourcesPage.bind);
+  Router.register('activity',  ActivityPage.render,  ActivityPage.bind);
+  Router.register('settings',  SettingsPage.render,  SettingsPage.bind);
+
+  document.getElementById('app').innerHTML = `
+    ${Sidebar.render()}
+    <div id="main-wrap">
+      <header id="topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb">
+            <span>ClarityESG</span>
+            <span style="opacity:.3;margin:0 4px">›</span>
+            <span class="breadcrumb-cur" id="bc-current">Dashboard</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-green" id="env-badge">
+            <span class="dot"></span> Live
+          </span>
+          <button class="btn btn-ghost btn-sm" onclick="CredentialsPanel.open()">⊕ Integrations</button>
+        </div>
+      </header>
+      <div id="page-content"></div>
+    </div>
+  `;
+
+  Sidebar.bind();
+  OrbCanvas.init();
+  Router.go('dashboard');
+});
+</script>
+
+</body>
+</html>
